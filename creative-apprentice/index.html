@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://kunalmgupta.github.io/creative-apprentice/">
+<title>Creative Apprentice · Teaching Process Expertise to Creative Agents</title>
+<meta name="description" content="Watch computer-use agents create a MetaHuman, edit race footage and animate a character. See how artists teach the agents to make and revise creative decisions.">
+<link rel="icon" href="creative-apprentice.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--paper:#faf9f5;--ink:#1b2028;--text:#30343a;--soft:#535d6a;--rule:#d9d9d2;--blue:#185bb0;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--edge:clamp(18px,4.25vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:400 clamp(15px,1.4vw,16.5px)/1.53 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:calc(1080px + 2 * var(--edge));margin:auto;padding:clamp(22px,3vw,38px) var(--edge) 38px}
+p,h1,h2,h3,figure{margin:0}p,figcaption{ text-wrap:pretty }
+h1,h2,h3,strong{color:var(--ink);font-weight:630}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-color:#b3c7df}
+a:hover{text-decoration-color:currentColor}
+button{color:inherit;cursor:pointer;border:0;background:none;font:inherit;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{display:flex;gap:12px;justify-content:space-between;color:var(--soft);font:500 13px/1.5 var(--mono)}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{display:flex;gap:.54em;align-items:center;justify-content:center;font:400 clamp(30px,3.85vw,46px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:clamp(30px,3.4vw,44px) 0 17px}
+.project-name{display:inline-flex;align-items:center;gap:.28em}
+h1 img{width:.84em;height:.84em}
+.paper-title{padding-left:.88em;border-left:1px solid #c9cbc8;font-size:.59em;line-height:1.23;font-style:italic;letter-spacing:-.024em;text-wrap:balance}
+@media(max-width:980px){
+ h1{flex-direction:column;gap:10px;font-size:clamp(30px,5.2vw,46px)}
+ .paper-title{padding:0;border:0;font-size:clamp(21px,3.1vw,27px)}
+}
+header{text-align:center}
+.byline{color:var(--soft);font-size:clamp(14px,1.25vw,15px);line-height:1.65;text-wrap:balance}
+.byline a{white-space:nowrap;color:inherit;text-decoration-color:transparent}
+.byline a:hover{color:var(--blue);text-decoration-color:currentColor}
+.lead{margin:clamp(23px,2.5vw,32px) 0 24px;font-size:clamp(16px,1.56vw,19px);line-height:1.5;text-wrap:balance}
+.lead strong{font-weight:590}
+.lead .approach{display:block;margin-top:.18em}
+.lead span:not(.approach){white-space:nowrap}
+.film{position:relative;background:#101416;overflow:hidden;border-radius:6px}
+video{width:100%;height:auto;aspect-ratio:640/327}
+video:focus-visible{outline-offset:-4px;outline-color:white}
+.reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:5px}
+.reel button{position:relative;display:flex;align-items:center;gap:clamp(10px,1vw,14px);padding:12px 0 14px;text-align:left;line-height:1.3}
+.reel img{width:clamp(61px,7vw,84px);height:auto;aspect-ratio:7/4;object-fit:cover;border-radius:4px}
+.reel strong,.reel small{display:block}
+.reel strong{font-size:clamp(14px,1.32vw,16px);font-weight:570}
+.reel small{margin-top:3px;font-size:clamp(12px,1.07vw,13.5px);color:var(--soft)}
+.reel button::before,.reel button::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--rule)}
+.reel button[aria-pressed=true]::before{background:#c8d9ed}
+.reel button::after{background:var(--blue);transform:scaleX(var(--played,0));transform-origin:left}
+.reel button:is([aria-pressed=true],:hover,:focus-visible) strong{color:var(--blue)}
+.reel button[aria-pressed=false]::after{display:none}
+.reel button[aria-pressed=false]:hover::before{background:#88a8cd}
+@media(max-width:785px){
+ .reel button{flex-direction:column;gap:7px;text-align:center;padding:8px 0 10px}
+ .reel img{width:100%;aspect-ratio:2.25}
+ .reel strong,.reel small{line-height:1.24}
+}
+@media(max-width:580px){
+ .reel{gap:10px}
+ .reel strong span{display:none}
+ .reel strong{font-size:clamp(12px,3.4vw,14px)}
+ .reel strong::first-letter{text-transform:uppercase}
+ .reel small{font-size:11.5px}
+ .reel img{aspect-ratio:1.85}
+}
+.run figcaption a{display:block;margin-top:.7em}
+section{margin-top:clamp(42px,5.5vw,74px)}
+.systems-intro{margin:18px 0 0;line-height:1.58}
+#discussion{scroll-margin-top:32px;padding-bottom:14px}
+#discussion p{margin-top:1em;line-height:1.58}
+#discussion h2+p{margin-top:18px}
+#systems #perception,#systems #infrastructure{margin-top:clamp(26px,3.4vw,46px)}
+#systems .copy{width:100%;max-width:none;text-align:left}
+#systems h3{margin:0 0 8px;font:400 clamp(23px,2.2vw,27px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.03em}
+#systems .copy p{color:var(--text);line-height:1.58;text-wrap:pretty}
+#systems .copy p+p{margin-top:.65em}
+/* Process figures share the page's paper and typography. */
+#teaching,#perception,#infrastructure{scroll-margin-top:32px}
+.process-figure{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px}
+.process-figure figcaption{display:contents}
+.process-figure .copy{margin:0 auto 15px;text-align:center;max-width:81ch}
+.process-figure h2{display:block;margin:0 0 10px;font:400 clamp(28px,3.3vw,38px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.036em;color:var(--ink)}
+.process-figure .copy p{line-height:1.55;text-wrap:balance}
+.process-figure .stage-view{min-width:0;position:relative;grid-row:2}
+.stage-view img,.stage-view canvas{display:block;width:100%;height:auto;aspect-ratio:1080/456;object-fit:contain}
+.process-figure .motion-caption{grid-row:3;display:grid;align-items:center;min-height:1.5em;color:var(--soft);font-size:clamp(14px,1.25vw,16px);line-height:1.5;text-align:center;text-wrap:balance}
+.process-figure .stage-bar{grid-row:4;margin:-6px auto 0;width:min(100%,370px)}
+.process-figure .motion-browse{grid-row:5;justify-self:center;justify-content:center;max-width:100%}
+@media(max-width:540px){.process-figure .motion-caption{min-height:3em}}
+@media(max-width:345px){.process-figure .motion-caption{min-height:4.5em}}
+.stage-view canvas{cursor:pointer}
+.stage-bar{display:flex;align-items:center;color:var(--soft)}
+[data-vms] .stage-bar{width:min(100%,334px)}
+.stage-bar button{display:grid;place-items:center;width:44px;height:44px;color:inherit}
+.stage-bar button:hover,.stage-bar button:focus-visible{color:var(--blue)}
+.stage-bar svg{display:block;width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.motion-toggle[data-mode] svg{display:none}
+.motion-toggle[data-mode=pause] .pause,.motion-toggle[data-mode=play] .start,.motion-toggle[data-mode=restart] .restart{display:block}
+:is(.lesson-controls,.stage-bar) input{appearance:none;min-width:0;flex:1;height:36px;margin:0 10px 0 2px;background:linear-gradient(to right,var(--blue) var(--progress,0%),#d3d6d5 var(--progress,0%)) left center/100% 3px no-repeat;cursor:pointer}
+:is(.lesson-controls,.stage-bar) input::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:var(--blue);opacity:0}
+:is(.lesson-controls,.stage-bar) input::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:var(--blue);opacity:0}
+:is(.lesson-controls,.stage-bar) input:is(:hover,:active,:focus-visible)::-webkit-slider-thumb{opacity:1}
+:is(.lesson-controls,.stage-bar) input:is(:hover,:active,:focus-visible)::-moz-range-thumb{opacity:1}
+.stage-bar input{height:44px;margin-inline:2px}
+[data-vms] .stage-bar input{margin-right:10px}
+.stage-bar input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.stage-bar .inspect{font-size:0}
+.inspect::after{content:'';display:block;width:18px;height:18px;background:currentColor;mask:var(--compass) center/contain no-repeat}
+.inspect{--compass:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='m14 6-2.58 5.42L6 14l2.58-5.42Z'/%3E%3C/svg%3E")}
+.inspect[aria-pressed=true]::after{mask:none;background:none;content:'×';font:23px/16px sans-serif;color:var(--blue)}
+.motion-hits button,.motion-hits .crop-point{position:absolute;cursor:pointer;border-radius:4px}
+.motion-hits .crop-point:hover{background:#82d5ff30}
+.motion-hits button:hover{background:#185bb010;box-shadow:inset 0 0 0 1px #185bb058}
+.motion-hits button:focus-visible{outline:2px solid var(--blue);outline-offset:-1px;box-shadow:inset 0 0 0 3px white}
+.motion-browse{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:13px}
+.motion-browse select{order:-1;min-width:0;width:auto;max-width:100%;text-overflow:ellipsis;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:5px;border-radius:4px;min-height:36px}
+.motion-browse button{min-height:34px;color:var(--blue)}
+.motion-hint{color:var(--soft)}
+@media(max-width:950px){
+ .motion-hint{display:none}
+}
+@media(max-width:700px){
+ .stage-view{width:min(100%,460px);margin-inline:auto}
+ .stage-view canvas,.process-figure .stage-view img{aspect-ratio:520/626}
+ .motion-browse select{max-width:64vw}
+ .process-figure .copy{margin-bottom:9px}
+ .process-figure .copy p{text-wrap:pretty}
+}
+@media(max-width:480px){
+ .process-figure .stage-view{width:calc(100% + var(--edge));margin-inline:calc(-.5 * var(--edge))}
+ .process-figure{row-gap:6px}
+}
+@media print{.stage-bar,.motion-browse,.motion-hits{display:none!important}}
+/* End process figures */
+@media(max-width:650px){
+ nav{font-size:12px}
+ h1{margin:26px 0 15px;font-size:clamp(24px,8.65vw,40px)}
+ .paper-title{font-size:clamp(19px,4.9vw,23px)}
+ .byline{font-size:13.5px;line-height:1.7}
+ .lead{margin:22px auto 20px;text-wrap:balance}
+ .lead .approach{margin-top:.45em}
+}
+@media print{nav{display:none}body{background:white}section{break-inside:avoid}}
+/* Teaching examples */
+/* Four independent examples, each with its own illustration and playback head. */
+#teaching-title,#systems-title,#discussion-title{display:block;text-align:center;font:400 clamp(29px,3.3vw,38px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.034em;color:var(--ink)}
+.method-intro{margin:18px 0 0;line-height:1.58}
+.method-intro a{color:var(--blue);text-decoration-color:#b3c7df;text-underline-offset:.19em}
+.method-intro a:hover,.method-intro a:focus-visible{text-decoration-color:currentColor}
+.method-intro p+p{margin-top:.78em}
+.method-intro p,.lesson p{text-wrap:pretty}
+.lessons{margin:clamp(13px,2.2vw,28px) auto 0}
+.lesson{display:grid;grid-template-columns:minmax(240px,27%) minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:clamp(24px,3vw,42px);align-items:center;padding:clamp(25px,3.3vw,42px) 0;scroll-margin-top:42px}
+.lesson+.lesson{border-top:1px solid var(--rule)}
+.lesson figcaption{grid-column:1;grid-row:2;text-align:center;min-width:0}
+.lesson-art{display:block;width:clamp(102px,11vw,137px);height:auto;margin:0 auto 13px}
+.lesson h3{margin:0 0 7px;font:400 clamp(23px,2.2vw,27px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.032em;color:var(--ink)}
+.lesson figcaption p{font-size:clamp(14px,1.3vw,15.5px);line-height:1.47;text-wrap:balance}
+.lesson-view{position:relative;grid-column:2;grid-row:1/4;min-width:0}
+.lesson-view img,.lesson-view canvas{display:block;width:100%;height:auto;aspect-ratio:1080/456;object-fit:contain}
+.lesson-view canvas{cursor:pointer}
+.lesson-controls{grid-column:1;grid-row:3;align-self:start;display:flex;align-items:center;justify-content:center;color:var(--soft);width:min(100%,198px);margin:4px auto 0}
+.lesson-controls button{width:36px;height:40px;display:grid;place-items:center}
+.lesson-controls svg{display:block;width:15px;height:15px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.lesson-controls button:hover{color:var(--blue)}
+.lesson-controls :focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media(max-width:1010px){
+ .lesson{display:flex;flex-direction:column;padding:26px 0;gap:14px}
+ .lesson figcaption{width:min(100%,665px);text-align:left;display:grid;grid-template-columns:108px 1fr;align-items:center;column-gap:19px}
+ .lesson-art{grid-row:1/3;width:100%;margin:0}
+ .lesson h3{align-self:end;margin-bottom:5px}
+ .lesson figcaption p{align-self:start;font-size:15px;text-wrap:pretty}
+ .lesson-view{width:100%}
+ .lesson-controls{align-self:center;width:min(100%,295px);margin:-6px auto 0}
+}
+@media(max-width:700px){
+ .method-intro{margin-top:13px}
+ .lesson{gap:17px;padding:23px 0 14px}
+ .lesson figcaption{grid-template-columns:clamp(74px,22vw,103px) 1fr;column-gap:15px}
+ .lesson h3{font-size:clamp(21px,5.7vw,24px)}
+ .lesson figcaption p{font-size:14px}
+ .lesson-view{width:min(460px,100%)}
+ .lesson-view img,.lesson-view canvas{aspect-ratio:520/626}
+}
+@media(max-width:480px){
+ .lesson-view{width:calc(100% + var(--edge))}
+}
+@media print{.lesson{break-inside:avoid}.lesson-controls{display:none}}
+.lesson h3{text-wrap:balance}
+/* End teaching examples */
+/* VM player */
+/* The shared .stage-view styles also reserve space for the VM fallback. */
+/* End VM player */
+</style>
+</head>
+<body>
+<main>
+ <nav aria-label="Research"><a href="../#kg-current">← Kunal Gupta</a></nav>
+ <header>
+  <h1>
+   <span class="project-name"><img src="creative-apprentice.svg" alt="" width="44" height="44">Creative Apprentice</span>
+   <span class="paper-title">Teaching Process Expertise to Creative Agents</span>
+  </h1>
+  <p class="byline"><strong><a href="../">Kunal Gupta</a></strong>, <a href="https://www.linkedin.com/in/hunar-agrawal/">Hunar Agrawal</a>, <a href="https://jingimin.dev/">Jin Gi Min</a>, <a href="https://gaurav17joshi.github.io/">Gaurav Joshi</a>, <a href="https://cseweb.ucsd.edu/~mkchandraker/">Manmohan Chandraker</a></p>
+  <p class="lead">Our goal is to build <strong>creative computer-use agents</strong> that work like artists on complex workflows lasting <span>up to four hours.</span>
+   <span class="approach">We believe this requires a new way of learning from experts. We call it <strong>Agent&nbsp;Teaching</strong>.</span>
+  </p>
+ </header>
+ <figure class="run" aria-label="Creative workflows">
+  <div class="film">
+   <video id="demo" width="1280" height="654" muted playsinline controls preload="metadata" poster="sculpt.jpg?v=7dcce34168" src="demo.mp4?v=8cc555699a" aria-label="MetaHuman creation in Unreal Engine" aria-describedby="run-description"></video>
+   <video id="davinci" width="1280" height="654" muted playsinline controls preload="none" poster="davinci.jpg?v=30e383af3e" src="davinci.mp4?v=86807d3bea" aria-label="Video editing in DaVinci Resolve" aria-describedby="edit-description" hidden></video>
+   <video id="animation" width="1280" height="654" muted playsinline controls preload="none" poster="animation.jpg?v=8c76222b00" src="animation.mp4?v=77af76ef7d" aria-label="Character animation in Unreal Engine" aria-describedby="animation-description" hidden></video>
+  </div>
+  <div class="reel" role="group" aria-label="Choose a workflow" hidden>
+   <button type="button" aria-controls="demo" aria-pressed="true">
+    <img src="metahuman-thumb.webp?v=b35f441137" width="84" height="48" alt="">
+    <span><strong>MetaHuman<span> creation</span></strong><small>Unreal Engine</small></span>
+   </button>
+   <button type="button" aria-controls="davinci" aria-pressed="false">
+    <img src="davinci-thumb.jpg?v=fdc4e1d594" width="84" height="48" alt="">
+    <span><strong>Video editing</strong><small>DaVinci Resolve</small></span>
+   </button>
+   <button type="button" aria-controls="animation" aria-pressed="false">
+    <img src="animation-thumb.jpg?v=71a6162b24" width="84" height="48" alt="">
+    <span><strong><span>Character </span>animation</strong><small>Unreal Engine</small></span>
+   </button>
+  </div>
+  <figcaption>
+   <p class="visually-hidden" id="run-description">In this silent time-lapse, the agent chooses a MetaHuman preset, sculpts the face, checks the profile, styles the hair and applies makeup. The final shot compares the character with the reference portrait.</p>
+   <p class="visually-hidden" id="edit-description">This silent montage shows the agent assembling racing footage, adding a blur dissolve, grading the shots, fading in a title, and mixing music with engine sounds in DaVinci Resolve.</p>
+   <p class="visually-hidden" id="animation-description">This silent montage shows the agent retargeting a walk, sequencing body movements, and animating a MetaHuman’s face from speech and video in Unreal Engine. The editor shows the source performance alongside the character.</p>
+  </figcaption>
+ </figure>
+ <section id="teaching" aria-labelledby="teaching-title">
+  <h2 id="teaching-title">Agent Teaching</h2>
+  <div class="method-intro">
+   <p>When a face looks too dark, an experienced artist checks the lighting before changing the skin tone. Knowing which adjustment will work best is <strong>tacit&nbsp;expertise</strong>, the kind of judgment professionals develop over years of practice and often <a href="https://pubmed.ncbi.nlm.nih.gov/22099596/" title="Clark et al. (2012) · Cognitive task analysis and descriptions of procedures">leave unspoken</a>.</p>
+   <p>Pretraining data rarely captures that reasoning. Designing reward models is also difficult because quality depends on <strong>artistic intent</strong>. A shadow that spoils a headshot can add drama to a film.</p>
+   <p>In <a href="https://materialapprentice.github.io/" title="Gupta et al. · Material Apprentice">Material Apprentice</a>, we showed that learning from artists’ <a href="https://arxiv.org/pdf/2607.13318#page=7" title="Reflecting Process Expertise in Procedural Material Generation, section 3.3">YouTube tutorials</a> helped agents create better procedural materials in Blender. But a tutorial is a one-way lesson. The artist never sees what the agent misunderstood.</p>
+   <p><strong>Agent&nbsp;Teaching</strong> closes that loop. Drawing on <a href="https://www.aft.org/ae/winter1991/collins_brown_holum" title="Collins, Brown &amp; Holum (1991) · Cognitive apprenticeship, making thinking visible">cognitive apprenticeship</a>, the artist demonstrates a task, answers the agent’s <a href="https://pubmed.ncbi.nlm.nih.gov/24667500/" title="Sullivan et al. (2014) · Prompting experts to explain procedural skills">questions</a>, critiques its work, and gradually steps back. The agent explains its reasoning, reflects on feedback, and revises reusable <strong>skill&nbsp;cards</strong> while its model weights stay fixed.</p>
+  </div>
+  <div class="lessons">
+   <figure class="lesson" id="demonstration" data-lesson="demonstration" aria-labelledby="demonstration-title">
+    <figcaption>
+     <img class="lesson-art" src="teaching/demonstration.svg?v=57d9098bed" width="540" height="360" loading="lazy" alt="">
+     <h3 id="demonstration-title">Demonstration</h3>
+     <p>The artist shows why lighting comes first. The apprentice turns that judgment into a rule on its skill card.</p>
+    </figcaption>
+    <div class="lesson-view">
+     <img width="1080" height="456" loading="lazy" src="teaching/still-demonstration.jpg?v=70c17a4d83" alt="The artist explains that shadows can make skin look darker. The apprentice puts the lesson into its own words and creates a skill card. First try different lights, then adjust skin tone and freckles.">
+     <canvas hidden role="img" id="demonstration-scene" width="1080" height="456" aria-label="The artist explains that shadows can make skin look darker. The apprentice puts the lesson into its own words and creates a skill card. First try different lights, then adjust skin tone and freckles."></canvas>
+    </div>
+    <div class="lesson-controls" hidden>
+     <button type="button" class="motion-toggle" data-mode="play" aria-label="Play Demonstration" aria-controls="demonstration-scene">
+      <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.4"/></svg>
+      <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+      <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+     </button>
+     <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in Demonstration" aria-controls="demonstration-scene">
+    </div>
+   </figure>
+   <figure class="lesson" id="questions" data-lesson="questions" aria-labelledby="questions-title">
+    <figcaption>
+     <img class="lesson-art" src="teaching/reflection.svg?v=b43dfc48de" width="540" height="360" loading="lazy" alt="">
+     <h3 id="questions-title">Q&amp;A</h3>
+     <p>The apprentice asks how to judge a color shift. The artist gives it a test to add to the card.</p>
+    </figcaption>
+    <div class="lesson-view">
+     <img width="1080" height="456" loading="lazy" src="teaching/still-questions.jpg?v=cfe7db82e5" alt="The same hair looks red under Red Lantern and brown under Studio. The apprentice asks how to decide whether to change the color. The artist suggests keeping the hair color fixed and comparing both views with the reference portrait. The apprentice adds that test to the card.">
+     <canvas hidden role="img" id="questions-scene" width="1080" height="456" aria-label="The same hair looks red under Red Lantern and brown under Studio. The apprentice asks how to decide whether to change the color. The artist suggests keeping the hair color fixed and comparing both views with the reference portrait. The apprentice adds that test to the card."></canvas>
+    </div>
+    <div class="lesson-controls" hidden>
+     <button type="button" class="motion-toggle" data-mode="play" aria-label="Play Q&amp;A" aria-controls="questions-scene">
+      <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.4"/></svg>
+      <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+      <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+     </button>
+     <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in Q&amp;A" aria-controls="questions-scene">
+    </div>
+   </figure>
+   <figure class="lesson" id="critique" data-lesson="critique" aria-labelledby="critique-title">
+    <figcaption>
+     <img class="lesson-art" src="teaching/review.svg?v=934aade375" width="540" height="360" loading="lazy" alt="">
+     <h3 id="critique-title">Critique</h3>
+     <p>The artist spots a lighting mismatch. The apprentice revises its rule and tests it on the same face.</p>
+    </figcaption>
+    <div class="lesson-view">
+     <img width="1080" height="456" loading="lazy" src="teaching/still-critique.jpg?v=b7f0dee2a5" alt="The artist points out that Red Lantern is darker than the reference. The apprentice replaces its first instruction with a more precise rule to match the portrait’s lighting. It tries the Portrait preset and sees a closer match in brightness.">
+     <canvas hidden role="img" id="critique-scene" width="1080" height="456" aria-label="The artist points out that Red Lantern is darker than the reference. The apprentice replaces its first instruction with a more precise rule to match the portrait’s lighting. It tries the Portrait preset and sees a closer match in brightness."></canvas>
+    </div>
+    <div class="lesson-controls" hidden>
+     <button type="button" class="motion-toggle" data-mode="play" aria-label="Play Critique" aria-controls="critique-scene">
+      <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.4"/></svg>
+      <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+      <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+     </button>
+     <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in Critique" aria-controls="critique-scene">
+    </div>
+   </figure>
+   <figure class="lesson" id="independence" data-lesson="independence" aria-labelledby="independence-title">
+    <figcaption>
+     <img class="lesson-art" src="teaching/practice.svg?v=abcc299f45" width="540" height="360" loading="lazy" alt="">
+     <h3 id="independence-title">Scaffolding and fading</h3>
+     <p>The artist gradually steps back. The apprentice plans all four stages and applies its skill card to a new portrait.</p>
+    </figcaption>
+    <div class="lesson-view">
+     <img width="1080" height="456" loading="lazy" src="teaching/still-independence.jpg?v=94f9a49973" alt="The apprentice starts with a skin tone exercise. The artist reviews each stage, then checks in only halfway through. The apprentice goes on to plan and check all four stages independently. For a new portrait, it reuses the lighting rule to compare Studio and Moonlight.">
+     <canvas hidden role="img" id="independence-scene" width="1080" height="456" aria-label="The apprentice starts with a skin tone exercise. The artist reviews each stage, then checks in only halfway through. The apprentice goes on to plan and check all four stages independently. For a new portrait, it reuses the lighting rule to compare Studio and Moonlight."></canvas>
+    </div>
+    <div class="lesson-controls" hidden>
+     <button type="button" class="motion-toggle" data-mode="play" aria-label="Play Scaffolding and fading" aria-controls="independence-scene">
+      <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.4"/></svg>
+      <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+      <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+     </button>
+     <input type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in Scaffolding and fading" aria-controls="independence-scene">
+    </div>
+   </figure>
+
+  </div>
+ </section>
+ <section id="systems" aria-labelledby="systems-title">
+  <h2 id="systems-title">Supporting Infrastructure</h2>
+  <p class="systems-intro">We built a hybrid perception system for dense interfaces and a shared VM pool for parallel, multi-hour lessons. Our system handles complex creative workflows while spending about <strong>$0.50 per hour</strong> on action selection. That’s <strong>1/100th the cost</strong> of <a href="https://developers.openai.com/api/docs/models/gpt-6-astra">GPT-6 Astra</a> at the same token volume.</p>
+ <section id="perception" aria-labelledby="perception-title">
+  <figure class="perception process-figure" data-perception>
+   <figcaption>
+    <div class="copy">
+     <h3 id="perception-title">Navigating dense interfaces</h3>
+     <p>Our custom-trained layout detector divides dense interfaces into panels. A vision-language model combines OCR, icon detection, and retrieved examples to build a <strong>UI&nbsp;hierarchy</strong> the agent can navigate.</p>
+     <p>In a selected panel, the agent achieves <strong>85% first-click accuracy</strong>. An independent retry at that rate would yield <strong>98% two-click accuracy</strong>.</p>
+    </div>
+   <div class="stage-bar" role="group" aria-label="Perception animation" hidden>
+    <button type="button" class="motion-toggle" data-mode="pause" aria-label="Pause screen perception" aria-controls="perception-scene">
+     <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.5"/></svg>
+     <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+     <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+    </button>
+    <input type="range" min="0" step="0.1" value="0" aria-label="Seek in screen perception" aria-controls="perception-scene">
+    <button type="button" class="inspect" aria-label="Explore" aria-pressed="false" title="Browse all screen areas and click targets"></button>
+   </div>
+    <span class="motion-caption" aria-live="polite" aria-atomic="true">The agent starts with a task in Unreal Engine.</span>
+    <span class="motion-browse" hidden>
+     <button type="button" hidden>← Outline</button>
+     <select aria-label="Explore a screen area"></select>
+     <span class="motion-hint"></span>
+    </span>
+   </figcaption>
+   <div class="stage-view">
+    <img src="editor.jpg" width="2168" height="1360" alt="Unreal Editor showing the viewport, Details panel and Content Browser." decoding="async">
+    <canvas hidden id="perception-scene" role="img" aria-label="An agent uses the screen outline to find where to add a component to the selected barrel in Unreal Editor." aria-describedby="perception-transcript"></canvas>
+    <div class="motion-hits"></div>
+   </div>
+   <p class="visually-hidden" id="perception-transcript">The agent needs to add a component to the selected barrel. The layout model finds regions in Unreal Editor. OCR and icon matching run in parallel. The L2 labeler groups each region into named areas. The agent opens area 3.1, the Details header, and locates the Add button at x 922, y 174 in the crop. It clicks at x 2032, y 144 on the full screen. Use Explore to inspect the five detected targets and browse annotations in other panels.</p>
+  </figure>
+ </section>
+ <section id="infrastructure" aria-labelledby="infrastructure-title">
+  <figure class="process-figure" data-vms>
+   <figcaption>
+    <div class="copy">
+     <h3 id="infrastructure-title">Multi-hour workflows and parallel teaching</h3>
+     <p>We pool Windows and Linux virtual machines across our own hardware. Our scheduler assigns each task to an available VM. For workflows that span hours, <strong>checkpointing</strong> saves the project and <strong>context compaction</strong> distills the agent’s progress into a short handoff. The agent resumes with a plan for the next stage while other agents practice in parallel.</p>
+    </div>
+    <div class="stage-bar" role="group" hidden aria-label="Parallel teaching animation">
+     <button type="button" class="motion-toggle" data-mode="pause" aria-label="Pause parallel teaching" aria-controls="vm-scene">
+      <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M14 3v14" stroke-width="3.4"/></svg>
+      <svg class="start" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/></svg>
+      <svg class="restart" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 8A7 7 0 1 1 4 14M3 3v5.5h5.5"/></svg>
+     </button>
+     <input type="range" min="0" step="0.1" value="0" aria-label="Seek in parallel teaching" aria-controls="vm-scene">
+    </div>
+    <span class="motion-caption" aria-live="polite" aria-atomic="true">We create a shared VM pool using our existing physical machines.</span>
+   </figcaption>
+   <div class="stage-view">
+<img loading="lazy" width="1080" height="456" src="vm/pool.jpg" alt="A shared pool has two active virtual desktops and two available slots.">
+<canvas hidden width="1080" height="456" id="vm-scene" role="img" aria-label="Our machines form a shared VM pool. The scheduler sends tasks to free VMs. The agent saves its progress and resumes work on the same MetaHuman across eight sessions. Other agents work in parallel in Blender, Unreal Engine and DaVinci Resolve."></canvas>
+   </div>
+  </figure>
+ </section>
+ </section>
+ <section id="discussion" aria-labelledby="discussion-title">
+  <h2 id="discussion-title">Further Discussion</h2>
+  <p>We want to build better apprentices that ask more meaningful questions, reflect on their own work, and take the initiative to explore new ideas. Beyond one-on-one lessons, we’re interested in how apprentices learn from each other’s critiques and pick up the <a href="https://www.jstor.org/stable/2635068" title="Nonaka (1994) · A Dynamic Theory of Organizational Knowledge Creation">tacit knowledge</a> a studio develops through <a href="https://www.jstor.org/stable/3094191" title="Dyer &amp; Nobeoka (2000) · Creating and Managing a High-Performance Knowledge-Sharing Network, The Toyota Case">shared work</a>. Skill cards could help us trace each technique back to the people who taught it, so we can credit and pay them when agents use it.</p>
+ </section>
+</main>
+<!-- figure playback -->
+<script>
+// Share just the viewport observer. Each player owns its clock and play state.
+const figures = (() => {
+  const listeners = new WeakMap();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) listeners.get(entry.target)(entry.isIntersecting);
+  });
+  return {
+    observe(canvas, onVisibility) {
+      listeners.set(canvas, onVisibility);
+      observer.observe(canvas);
+    }
+  };
+})();
+</script>
+<!-- end figure playback -->
+<script src="teaching.js?v=c17a7235f1" defer></script>
+<script src="perception.js?v=7612ac6d9c" defer></script>
+<script src="infrastructure.js?v=d2766214cc" defer></script>
+<script>
+(() => {
+  const frame = document.querySelector('.film');
+  const reel = document.querySelector('.reel');
+  const buttons = [...reel.querySelectorAll('button')];
+  const clips = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0, visible = false, paused = motion.matches;
+  const suspending = new WeakSet();
+  const preparation = new Map();
+
+  // Simple local file servers may ignore byte ranges. Buffer each local
+  // recording once to keep seeking and replay available in the preview.
+  function prepare(video) {
+    if (!preparation.has(video)) {
+      preparation.set(video, (async () => {
+        if (video.src.startsWith('http:') && ['127.0.0.1','localhost'].includes(location.hostname)) {
+          try {
+            const response = await fetch(video.src);
+            if (response.ok && response.headers.get('accept-ranges') !== 'bytes') {
+              const file = await response.blob();
+              if (!video.currentTime && video.paused) video.src = URL.createObjectURL(file);
+            } else if (response.body) await response.body.cancel();
+          } catch { /* The original source remains available. */ }
+        }
+        video.preload = 'auto';
+      })());
+    }
+    return preparation.get(video);
+  }
+  function detached(video) {
+    return document.fullscreenElement === video || document.pictureInPictureElement === video || video.webkitDisplayingFullscreen;
+  }
+  function suspend(video) {
+    if (video.paused) return;
+    suspending.add(video);
+    video.pause();
+  }
+  async function update() {
+    const video = clips[active];
+    if (detached(video)) return;
+    if (!visible || document.hidden || paused) {
+      suspend(video);
+      return;
+    }
+    await prepare(video);
+    if (video !== clips[active] || !visible || document.hidden || paused || !video.paused) return;
+    try {
+      await video.play();
+    } catch {
+      video.controls = true;
+    }
+  }
+  function choose(index, byUser) {
+    const previous = clips[active];
+    const video = clips[index];
+    const moveFocus = document.activeElement === previous && previous !== video;
+    if (previous !== video) {
+      suspend(previous);
+      previous.hidden = true;
+      buttons[active].setAttribute('aria-pressed','false');
+      active = index;
+    }
+    if (byUser) paused = false;
+    buttons[active].setAttribute('aria-pressed','true');
+    buttons[active].style.setProperty('--played','0');
+    video.hidden = false;
+    if (video.currentTime) video.currentTime = 0;
+    if (moveFocus) video.focus({preventScroll:true});
+    update();
+  }
+  clips.forEach((video, index) => {
+    const button = buttons[index];
+    const next = (index + 1) % clips.length;
+    const show = () => { video.controls = true; };
+    const hide = () => {
+      if (!video.paused && !video.matches(':focus-within, :hover') && !detached(video)) {
+        video.controls = false;
+      }
+    };
+    video.tabIndex = 0;
+    button.addEventListener('click', () => {
+      choose(index,true);
+      frame.scrollIntoView({block:'nearest'});
+    });
+    for (const event of ['pointerenter','pointerdown','focus']) video.addEventListener(event,show);
+    for (const event of ['playing','pointerleave','blur']) video.addEventListener(event,hide);
+    video.addEventListener('play', () => {
+      if (index !== active) { suspend(video); return; }
+      paused = false;
+      if (!motion.matches && !navigator.connection?.saveData) prepare(clips[next]);
+    });
+    video.addEventListener('pause', () => {
+      show();
+      if (!suspending.delete(video) && !video.ended && active === index && visible && !document.hidden) paused = true;
+    });
+    video.addEventListener('timeupdate', () => {
+      if (video.duration) button.style.setProperty('--played', String(video.currentTime/video.duration));
+    });
+    video.addEventListener('ended', () => {
+      if (active !== index) return;
+      if (motion.matches) { paused = true; return; }
+      if (detached(video)) {
+        video.currentTime = 0;
+        video.play().catch(show);
+      } else choose(next,false);
+    });
+    video.addEventListener('leavepictureinpicture',update);
+    video.addEventListener('error', () => {
+      const link = document.createElement('a');
+      link.href = video.src;
+      link.textContent = 'Open ' + video.getAttribute('aria-label');
+      frame.closest('figure').querySelector('figcaption').append(link);
+    }, {once:true});
+  });
+  reel.hidden = false;
+  document.addEventListener('visibilitychange',update);
+  document.addEventListener('fullscreenchange',update);
+  motion.addEventListener('change', () => {paused = motion.matches; update();});
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(frame);
+})();
+</script>
+</body>
+</html>
