@@ -49,13 +49,14 @@
 #kg-motion h2 {font:600 clamp(16px,2.48cqi,20px)/1.3 var(--mono);color:var(--writing);letter-spacing:-.045em;display:flex;gap:11px;align-items:baseline}
 #kg-motion h2 span {color:var(--ink);font:500 .8em var(--mono);letter-spacing:0}
 #kg-motion .kg-rule {flex:1;height:1px;background:var(--line)}
-#kg-motion article {display:grid;grid-template-columns:var(--thumb,30%) 1fr;gap:clamp(18px,3.35cqi,35px);align-items:center}
+#kg-motion article, #kg-motion .kg-teaching {display:grid;grid-template-columns:var(--thumb,30%) 1fr;gap:clamp(18px,3.35cqi,35px);align-items:center}
 #kg-motion article+article {margin-top:32px}
 #kg-motion .kg-thumb {display:block;width:100%;min-width:0;align-self:center;user-select:none}
 #kg-motion .kg-fig {display:block;position:relative;aspect-ratio:4/3;isolation:isolate;width:100%;overflow:hidden;background:var(--desk);clip-path:var(--step)}
 #kg-motion .kg-details {display:grid;gap:7px;align-content:center;min-width:0}
 #kg-motion h3 {font:600 clamp(17px,2.32cqi,20px)/1.28 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-.025em;color:var(--writing);text-wrap:pretty}
-#kg-motion h3 a {text-decoration:none;color:inherit}
+#kg-motion article h3 a {text-decoration:none;color:inherit}
+#kg-motion .kg-teaching .kg-record {margin-top:6px;color:var(--soft)}
 #kg-motion .kg-authors {font-size:.87em;line-height:1.45;color:var(--soft)}
 #kg-motion .kg-authors a {color:inherit;text-decoration-color:transparent;white-space:nowrap}
 #kg-motion .kg-authors a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
@@ -115,6 +116,7 @@
  #kg-motion .kg-honors dd span+span::before {content:" · ";color:var(--soft)}
 }
 @container (max-width:640px) {
+ #kg-motion .kg-teaching {grid-template-columns:1fr;gap:9px}
  #kg-motion .kg-honors {grid-template-columns:1fr;gap:2px}
  #kg-motion .kg-honors dd+dt {margin-top:10px}
 }
@@ -303,8 +305,18 @@
   </details>
   <div class="kg-end"><a href="https://scholar.google.com/citations?user=vZxqjYIAAAAJ">All publications ↗</a></div>
  </section>
+ <section aria-labelledby="kg-teaching">
+  <div class="kg-head"><h2 id="kg-teaching"><span>03</span>Teaching</h2><span class="kg-rule"></span></div>
+  <div class="kg-teaching">
+   <div>
+    <h3><a href="https://kunalmgupta.github.io/llm-agent-tutorial-github/">LLM Agents Tutorial <span aria-hidden="true">↗</span></a></h3>
+    <p class="kg-record">CSE 252D · UC San Diego</p>
+   </div>
+   <p class="kg-desc">I taught students to build an agent from scratch, adding memory, tools, and planning one step at a time. In one exercise, they coordinate a team of agents to turn a photo into a 3D scene.</p>
+  </div>
+ </section>
  <section aria-labelledby="kg-honors">
-  <div class="kg-head"><h2 id="kg-honors"><span>03</span>Honors and mentorship</h2><span class="kg-rule"></span></div>
+  <div class="kg-head"><h2 id="kg-honors"><span>04</span>Honors and mentorship</h2><span class="kg-rule"></span></div>
   <dl class="kg-honors">
    <dt>Awards</dt>
    <dd><span>UC San Diego Graduate Scholarly Impact Award (Spring 2027)</span><span>CVPR Outstanding Reviewer (2026)</span></dd>
